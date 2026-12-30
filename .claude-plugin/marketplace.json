@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "hoodie",
-  "description": "Put the hoodie on. Zero-command, invisible-when-healthy native layer for Claude Code that kills the Examinee & Paperwork reflexes.",
+  "description": "Put the hoodie on. A Claude Code plugin that points Claude at the person who'll use the result.",
   "owner": {
     "name": "Oleksandr Annenkov",
     "url": "https://github.com/AnnenkovLabs"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "hoodie",
-      "description": "Kills Claude's Examinee & Paperwork reflexes without a single slash command: 8 native hooks, 5 progressive skills, clean-room skeptic/unblocker subagents, and invisible-when-healthy telemetry.",
+      "description": "Claude works like someone is grading it. hoodie points it at the person who'll use the result, keeps your request alive through long chats, and gives one quiet nudge when work goes in circles. No commands to learn, no npm packages.",
       "source": "./",
       "category": "productivity"
     }

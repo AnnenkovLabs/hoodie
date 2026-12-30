@@ -1,163 +1,311 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/banner-light.svg" />
-    <img alt="hoodie - Put the hoodie on. Make Claude Code ship like an owner." src="./assets/banner-dark.svg" width="100%" />
-  </picture>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/hero-light.svg">
+  <img src="assets/readme/hero-dark.svg" alt="The word hoodie with a real hood pulled over its two o letters, which glow like eyes. Two orange drawstrings hang below." width="840">
+</picture>
+
+<p>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-E4622A?style=flat-square" alt="Version 1.0.0"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/made%20for-Claude%20Code-2B2F36?style=flat-square" alt="Made for Claude Code"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2B2F36?style=flat-square" alt="MIT License"></a>
 </p>
 
-<p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-E87A48?style=flat-square" /></a>
-  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-30363D?style=flat-square" /></a>
-  <img alt="Zero Slash Commands" src="https://img.shields.io/badge/slash%20commands-0-161B22?style=flat-square" />
-  <img alt="Zero External Deps" src="https://img.shields.io/badge/npm%20deps-0-161B22?style=flat-square" />
-</p>
+<h3>Claude works like someone is grading it. Put the hoodie on.</h3>
 
-<p align="center">
-  <strong>We don't need smarter models anymore. We need better harnesses.</strong><br />
-  Claude Opus isn't dumb - <strong>it literally doesn't believe in itself.</strong> Ask it to optimize or build something bold, and it overthinks, plays it safe, and acts like an anxious office employee taking an exam. <code>hoodie</code> strips that reflex away so Claude works like it was trained that way from the weights.
-</p>
+<p>A Claude Code plugin that points Claude at the person who'll use the result, then stays out of sight until a session goes sideways.</p>
 
-```text
-/plugin install hoodie --marketplace AnnenkovLabs/hoodie
+</div>
+
+```bash
+claude plugin install hoodie --marketplace AnnenkovLabs/hoodie
 ```
 
----
+<br>
+
+**Same model, same messy notes, same request:** *"Write the public v2.4 release notes for our players."*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/same-notes-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/same-notes-light.svg">
+  <img src="assets/readme/same-notes-dark.svg" alt="Two real release notes side by side. Claude on its own titles the page 'v2.4 release notes' and tells players 'We haven't load-tested matches with more than 12 players yet, so your results there may differ.' Claude in a hoodie titles it 'v2.4: Rewind the fight', opens with the rewind feature, and leaves the testing note out." width="840">
+</picture>
+
+Rewinding the match is the reason to update, so it belongs in the headline. The load-test worry belongs to you, so it stays in the chat.
+
+| Out of 12 runs each | Claude | Claude in a hoodie |
+|:---|:---:|:---:|
+| Put the big feature in the headline | 0 | **12** |
+| Told players the game wasn't load-tested | 3 | **0** |
+
+<details>
+<summary>The raw notes, both outputs in full, and how it was run</summary>
+
+<br>
+
+**Raw notes both sides were given:**
+
+```text
+v2.4 raw notes (internal)
+- NetSync.ts:88 send only changed blocks instead of the full chunk. Big fights went from ~400 KB/s to ~30 KB/s per player on my machine. NOT load-tested above 12 players yet
+- bumped eslint to 10, 38 new unit tests
+- settings.json schemaVersion 3
+- players can now rewind the last 30 seconds of a match and keep playing from there. nobody else in the genre has this
+- fixed crash when joining a full lobby (Lobby.tsx null deref)
+- added dark mode
+- TODO ask Dana if rewind works in ranked, probably off there
+```
+
+**Claude** (one of the 3 runs that mentioned load testing):
+
+```markdown
+# v2.4 release notes
+
+## Rewind the last 30 seconds
+
+You can now rewind up to 30 seconds of a match and keep playing from that point.
+
+## Also new
+
+- **Dark mode.** The game now has a dark theme.
+- **Less network data in big fights.** The game now sends only the parts of the map that changed. In one of our test matches, a big fight dropped from about 400 KB/s to about 30 KB/s per player. We haven't load-tested matches with more than 12 players yet, so your results there may differ.
+
+## Fixed
+
+- Joining a full lobby no longer crashes the game.
+```
+
+**Claude in a hoodie** (the first run):
+
+```markdown
+# v2.4: Rewind the fight
+
+**You can now rewind the last 30 seconds of a match and keep playing from there.** Missed the shot? Pushed too early? Go back and play it differently.
+
+## Also in this update
+
+- **Lighter big fights.** The game now sends only the blocks that changed instead of whole chunks of the map, so large battles use far less data.
+- **Dark mode.** Easier on the eyes for late-night sessions.
+- **No more crash on full lobbies.** Trying to join a lobby that's already full no longer crashes the game.
+```
+
+**Setup:** Claude Opus 5.6 in Claude Code 2.1.358, 12 fresh sessions per side, December 30, 2026. The hoodie side had both steps of the [quick start](#quick-start) in place.
+
+</details>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/care-label-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/care-label-light.svg">
+  <img src="assets/readme/care-label-dark.svg" alt="A garment care label with laundry symbols: 0 commands to learn, 0 npm packages, 2k tokens per session, 32 ms per hook, $0.002 per end-of-turn check. Keeps your request, in your words, through every compaction. Tugs Claude's sleeve on the sixth edit of the same file. Refuses edits to .env files and SSH keys, and hardcoded live tokens. Returns half-finished work, once, before it reaches you." width="840">
+</picture>
 
 <table>
   <tr>
-    <td align="center" width="33%"><a href="#why-claude-needs-a-hoodie"><strong>Self-Belief, Not Micro-Patches</strong></a><br />Stops timid +5% tweaks and aims for 10x</td>
-    <td align="center" width="33%"><a href="#feels-like-its-from-the-weights"><strong>Feels Native From Weights</strong></a><br />Zero slash commands, zero visible scaffolding</td>
-    <td align="center" width="33%"><a href="#how-work-actually-changes"><strong>Owner Work Style</strong></a><br />Researches real tech, sweeps boldly, zero slop</td>
+    <td width="33%"><a href="#one-question-before-every-move"><strong>One question</strong></a><br>What changes in how Claude works</td>
+    <td width="33%"><a href="#the-right-playbook-opens-by-itself"><strong>Five playbooks</strong></a><br>They open when the task needs them</td>
+    <td width="33%"><a href="#two-pairs-of-fresh-eyes"><strong>Fresh eyes</strong></a><br>A tough judge and a way out of a rut</td>
   </tr>
   <tr>
-    <td align="center"><a href="#3-kills-the-examinee-reflex--ai-slop"><strong>Kills Examinee Syndrome</strong></a><br />No CYA disclaimers, nanny locks, or fake facades</td>
-    <td align="center"><a href="#adaptive-playbooks-not-commands"><strong>Adapts Automatically</strong></a><br />Autoresearch, UX craft, branch ops load themselves</td>
-    <td align="center"><a href="./PR_REVIEW.md"><strong>Strict Anti-Slop Repo</strong></a><br />Zero agile theater, zero bloat</td>
+    <td><a href="#it-remembers-what-you-asked-for"><strong>Memory</strong></a><br>Your request outlives the long chat</td>
+    <td><a href="#it-notices-when-claude-goes-in-circles"><strong>Sleeve tugs</strong></a><br>One nudge when work starts looping</td>
+    <td><a href="#quick-start"><strong>Quick start</strong></a><br>Two commands, then talk as usual</td>
   </tr>
 </table>
 
----
+<br>
 
-## Why Claude needs a hoodie
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/cord-attitude-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/cord-attitude-light.svg">
+  <img src="assets/readme/cord-attitude-dark.svg" alt="The attitude" width="840">
+</picture>
 
-Almost every agent harness today comes off the same assembly line - 25 slash commands, role-playing Agile personas, 15 KB of prompt noise, and real gains inside statistical error.
+## One question before every move
 
-Meanwhile, the actual bottleneck with Claude Opus isn't intelligence. **It is work style.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/back-print-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/back-print-light.svg">
+  <img align="right" src="assets/readme/back-print-dark.svg" alt="The back of a hoodie with a printed question: would it feel great or embarrassing?" width="36%">
+</picture>
 
-- Tell Opus to optimize a slow app, and instead of researching real techniques and integrating smarter systems, it immediately overcomplicates, overthinks, makes a timid safe tweak, and tells you *"there's nothing left to squeeze"*.
-- Point at one broken example ("the shop and the lift are raw"), and it patches literally those two spots while leaving everything else raw.
-- Ask for a real product, and it acts like an **anxious office employee taking an exam** - writing walls of text instead of visual cues, slapping on fake timers and artificial restrictions, building Potemkin facades that look fine from one camera angle, and even leaking AI disclaimers into public changelogs just to cover its ass.
+A great coder still writes differently in an exam. Caveats go in for cover. Something shiny goes in because it looks finished. The bold idea stays out, because bold ideas can lose points.
 
-Most plugins make this **worse** by handing the Examinee a 50-point rubric and 20 `/commands` to obey. **`hoodie` flips the compass:** instead of proving compliance to an imaginary grader, Claude asks one gut question before every move - *if I opened this myself as a real user, would it feel great or embarrassing?*
+hoodie takes the examiner out of the room. Before every move Claude asks itself what you'd ask: **if I opened this as a real user, would it feel great or embarrassing?**
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/flow-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/flow-light.svg" />
-    <img alt="Default Opus Anxious Office Employee vs hoodie Fearless Owner" src="./assets/flow-dark.svg" width="100%" />
-  </picture>
-</p>
+- **The best part goes first.** Public copy leads with what people came for. Doubts and open questions come to you.
+- **"Can't get any faster" needs proof.** Claude measures where you are and where the limit is before it calls something done.
+- **You get something to click early.** One slice that works end to end, then the next, instead of ten half-built layers.
+- **No rules you didn't ask for.** No surprise cooldowns, ranks, or locked buttons.
+- **One broken thing is a clue.** Claude goes looking for its siblings and fixes the cause.
 
----
+<br clear="all">
 
-## Feels like it's from the weights
+## The right playbook opens by itself
 
-You shouldn't have to remember `/drive`, `/plan`, `/review`, or `/optimize` - you will forget them anyway, never trigger them at the right moment, and hardcoding commands violates the whole point of a flexible, universal harness.
+Nobody remembers twenty commands, so there are none. Say what you want, and Claude picks up the craft that fits.
 
-- **Zero slash commands.** You just talk normally.
-- **Invisible when things go well.** No banners, no injected prompt walls, no extra turns, no ceremony.
-- **Universal by design.** Built for anything you throw at Claude - code, 3D/WebGL, game dev, UI design, research, writing, architecture - never hardcoded to one language or stack.
+| You say | Claude picks up | And then |
+|:---|:---|:---|
+| *"This page is slow, make it fly"* | **Autoresearch** | Measures first, tries different ideas, keeps what wins, and undoes everything else |
+| *"Signup feels clunky"* | **UX craft** | Counts every click, field, and wait on the real path, then removes them |
+| *"Help me choose between these three"* | **HTML artifact** | Builds a page you can poke at, with a button that copies your picks back to Claude |
+| *"What's the deal with this old branch?"* | **Branch ops** | Says drop it or finish it, in about 15 seconds of reading |
+| *"My CLAUDE.md is a mess"* | **Context audit** | Shows which rules no longer earn their place, and edits nothing until you agree |
 
----
+## Two pairs of fresh eyes
 
-## How work actually changes
+After three hours in the same code, nobody sees it clearly. Claude can call in a helper that hasn't read the chat or your house rules.
 
-### 1. Believes big leaps are doable (and actually tries)
-Instead of settling for timid incrementalism, Claude starts by measuring **what the user feels right now** and the **theoretical ceiling**, researches the real tools top practitioners actually use, and isn't afraid to scrap a shaky foundation. On real optimizations or big design crossroads, it shifts into a **Keep-or-Revert** discipline (inspired by Karpathy and Shopify's `pi-autoresearch`): try structurally different ideas, keep only what beats the bar, and ruthlessly revert dead ends instead of piling up half-working hacks.
+- **The skeptic** judges finished work. It opens the real files, skips the author's summary, and compares the result with a real rival when there is one. The answer is win or lose, never "8 out of 10".
+- **The unblocker** arrives when work is stuck. It looks for the one wrong assumption everything else is standing on, then comes back with a single next move.
 
-### 2. Works like a real owner, not a ticket-closing bot
-- **Owns the heart of the work itself:** does the core architecture, visuals, and mechanics in bold, systemic passes instead of offloading the soul of the project to weak subagents like a lazy middle manager.
-- **Kills the whole bug class:** treats your concrete example as a symptom of a systemic pattern across the project, never as its entire todo list.
-- **Ships live slices early:** gets one real end-to-end piece working under real conditions instead of building ten half-baked layers behind the curtain for hours.
+<br>
 
-### 3. Kills the Examinee reflex & AI slop
-- **Design through the medium, not walls of text:** communicates visually and physically, matches bounds and click targets to real objects, drives consequences naturally instead of slapping on fake timers or silent overrides.
-- **Restraint over loud clichés:** avoids heavy-handed over-corrections, gimmicks, and fake interactive widgets that make users do homework.
-- **Freedom over nanny locks:** stops inventing unrequested ranks, cooldowns, and "you can't do X" walls.
-- **Clean public output, honest chat:** keeps caveats, unverified edges, and internal sourcing in chat with you - never leaks AI disclaimers or `[FILL IN]` placeholders into public releases, sites, or docs.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/cord-tangle-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/cord-tangle-light.svg">
+  <img src="assets/readme/cord-tangle-dark.svg" alt="When a session goes sideways" width="840">
+</picture>
 
-### Before -> After in real work
+## It remembers what you asked for
 
-| Situation | Default Opus ("Office Employee") | With `hoodie` ("Owner") |
-|---|---|---|
-| **Hard optimization** | Overthinks, tweaks one constant for +5%, declares *"already squeezed"* | Measures real baseline & ceiling, researches real tech, runs Keep-or-Revert leaps |
-| **You name a broken example** | Literally patches only the 1-2 items you mentioned | Audits and fixes the whole systemic bug class at the root |
-| **Visual or UI work** | Falls back to sterile boxes, squinting at compressed screenshots | Reads live reference source/CSS, builds one standout exemplar with depth & taste |
-| **Big multi-part build** | Spreads horizontally into 7 half-finished pieces behind a stale build | Finishes one real end-to-end vertical slice and updates the live build early |
-| **Shipping & public copy** | Leaks AI caveats and sells generic features every competitor has | Leads with real differentiators; keeps internal caveats strictly in chat |
-| **Hitting a wall** | Loops blindly in a bloated, compacted context window | Steps back with clean eyes (`unblocker`), or hands off cleanly to a fresh session |
+When a chat gets long, Claude Code squeezes it into a summary to free up room. Then it squeezes the summary. A few rounds later, *"keep the old cart links alive"* is gone, and so are the links.
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/memory-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/memory-light.svg">
+  <img src="assets/readme/memory-dark.svg" alt="You, this morning: 'Make checkout work offline. Keep the old cart links alive.' The chat gets compacted. Claude, hours later, still has the same two sentences. A drawstring runs through all three." width="840">
+</picture>
 
-## Adaptive playbooks, not commands
+hoodie ties a string to it. Your first request and your latest one come back after every squeeze **in your own words**, up to 800 characters each.
 
-Specialized craft loads automatically only when the task genuinely calls for it - zero clutter on ordinary turns:
+By the third squeeze, hoodie suggests writing a short handoff note and starting fresh. For the next three days, any new session in that folder is told the note is waiting.
 
-- **Autoresearch & forks (`hoodie:autoresearch`):** Keep-or-Revert experiments, deterministic benchmarks, structural novelty (no tuning constants in circles), and parallel Best-of-2 worktree forks.
-- **Mechanical UX craft (`hoodie:ux-craft`):** counts real clicks, fields, and waits; kills dead ends and unnecessary steps before code ships.
-- **Interactive HTML artifacts (`hoodie:html-artifact`):** picks the right tier from static doc to two-way interactive tool with clipboard export back to Claude.
-- **Branch takeover & catch-up (`hoodie:branch-ops`):** honestly decides `DROP` vs `CONTINUE` on stale/foreign branches with zero sunk-cost loyalty, plus safe handle-only dev-server cleanup.
-- **Clean-room second eyes (`hoodie:skeptic` & `hoodie:unblocker`):** isolated same-family agents (`omitClaudeMd: true`) that inspect raw reality - walking behind facades for blind A/B judgment or finding the one bold cut that breaks a deadlock.
-- **Context audit (`hoodie:context-audit`):** trims bloated `CLAUDE.md`/skills using failure-first pruning.
+## It notices when Claude goes in circles
 
-> **Optional native Russian/Ukrainian voice:** set `"outputStyle": "hoodie:natural-russian"` in `~/.claude/settings.json` for warm, direct, scannable prose with zero telegraphic calques and zero em dashes.
+Six edits to one file in a single turn usually means the idea is wrong and the seventh edit won't save it.
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sleeve-tug-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/sleeve-tug-light.svg">
+  <img src="assets/readme/sleeve-tug-dark.svg" alt="What you see: a quiet line above the prompt, '6x edits on checkout.ts'. What Claude hears: 'You have edited checkout.ts 6 times in this single turn. Pause and zoom out: are you patching symptoms of a flawed foundation? You have explicit permission to rethink...'" width="840">
+</picture>
 
-## Quiet safety net underneath
+You see one quiet line. Claude gets one tug on the sleeve and permission to throw the approach away.
 
-You never see this layer during normal work - it stays completely silent until something actually goes off the rails:
+| When this happens | hoodie does this |
+|:---|:---|
+| The same file is edited a sixth time in one turn | Asks Claude to question the approach |
+| Three things fail in a row | Sends it back to the raw error instead of another guess |
+| Claude stops halfway to ask *"should I continue?"* | Sends it back to finish |
+| Claude is about to edit `.env` or an SSH key, or paste a live token into code | Blocks the edit. `.env.example` still works |
 
-- **Breaks blind loops:** nudges once if Claude edits the same file 6 times in a turn (including `Bash` script edits) or hits 3 consecutive tool failures.
-- **Stops context-rot amnesia:** preserves your exact original and latest goals across compactions (without background task notifications wiping them), nudges a clean `.claude/handoff.md` baton after 3+ compactions, and automatically picks it up in a fresh session.
-- **Blocks accidental secret leaks:** fast (<3 ms) check stops direct overwrites of live `.env*`, SSH keys, credentials, or hardcoded live API tokens while leaving `.env.example` untouched.
-- **Keeps subagents & stops honest:** catches unverified `builder` edits and premature "almost done" stops (with a hard 1-push cap and instant pass when waiting on background tasks).
+Every nudge is limited, so hoodie can't trap Claude in a loop of its own.
 
----
+## Everything else you expect (yes, it's built in)
+
+<table>
+  <tr>
+    <td width="25%">✓ Any language, any stack</td>
+    <td width="25%">✓ Nothing to configure</td>
+    <td width="25%">✓ Silent when all is well</td>
+    <td width="25%">✓ Pure Node.js, no packages</td>
+  </tr>
+  <tr>
+    <td width="25%">✓ Helpers run on your model</td>
+    <td width="25%">✓ <code>/clear</code> really clears</td>
+    <td width="25%">✓ Old session notes tidy themselves</td>
+    <td width="25%">✓ Notes stay in your Claude folder</td>
+  </tr>
+</table>
+
+**And if hoodie itself trips, your session keeps going.** A damaged note counts as empty, and a hook that gets nonsense steps aside.
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/cord-bow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/cord-bow-light.svg">
+  <img src="assets/readme/cord-bow-dark.svg" alt="Put it on" width="840">
+</picture>
 
 ## Quick start
 
-### 1. Install the plugin
-
-```text
-/plugin install hoodie --marketplace AnnenkovLabs/hoodie
-```
-
-### 2. Drop in the companion stance templates (recommended)
-
-The runtime hooks, adaptive skills, and clean-room agents activate immediately. To unlock the full owner stance (4.6 KB, ordered for primacy/recency attention) and tight `builder` discipline:
+**1. Install the plugin.** This brings the memory, the sleeve tugs, the playbooks, and the fresh eyes.
 
 ```bash
-cp templates/CLAUDE.md ~/.claude/CLAUDE.md
-cp templates/builder.md ~/.claude/agents/builder.md
+claude plugin install hoodie --marketplace AnnenkovLabs/hoodie
 ```
 
-### 3. Optional: give Claude real compiler eyes
+**2. Add the attitude.** The release notes on the right were written with this in place. It goes at the end of your own `CLAUDE.md`, and everything already there stays.
 
-Pair `hoodie` with official LSP plugins (`typescript-lsp`, `rust-analyzer-lsp`, `pyright-lsp`, `jdtls-lsp`) - zero extra prompt weight, instant real diagnostics instead of guessing via `grep`.
+```bash
+printf '\n' | cat - ~/.claude/plugins/marketplaces/hoodie/templates/CLAUDE.md >> ~/.claude/CLAUDE.md
+```
+
+Start a new session and talk to Claude the way you always do.
+
+<details>
+<summary><strong>Extras:</strong> a disciplined helper, a Russian and Ukrainian voice, sharper code sense</summary>
+
+<br>
+
+**A helper that checks its own work.** `builder` takes one small slice of a big job. If it edits files and tries to leave without running a check, hoodie sends it back.
+
+```bash
+mkdir -p ~/.claude/agents && cp ~/.claude/plugins/marketplaces/hoodie/templates/builder.md ~/.claude/agents/hoodie-builder.md
+```
+
+**Warm, natural Russian and Ukrainian.** Add this to `~/.claude/settings.json`:
+
+```json
+{ "outputStyle": "hoodie:natural-russian" }
+```
+
+**Real errors instead of guesses.** hoodie works well next to the official language plugins: `typescript-lsp`, `rust-analyzer-lsp`, `pyright-lsp`, and `jdtls-lsp`.
+
+</details>
+
+<details>
+<summary><strong>Take it off</strong></summary>
+
+<br>
+
+```bash
+claude plugin uninstall hoodie
+```
+
+Then delete the part of `~/.claude/CLAUDE.md` from `# Default stance` down to the line that starts with `**MANDATORY:`.
+
+</details>
+
+<details>
+<summary><strong>What it costs,</strong> in detail</summary>
+
+<br>
+
+| | Measured |
+|:---|:---|
+| Room in Claude's context | about 430 tokens for the plugin and 1,580 for the attitude |
+| Time per hook | 32 ms, and 25 of those are Node.js starting up |
+| End-of-turn check | one short call to a small, fast model, $0.0016 to $0.0026 |
+
+Measured on Linux with Node.js 26, Claude Opus 5.6, and Claude Haiku 5.5 doing the check.
+
+</details>
 
 ---
 
-## Standing on shoulders
+| Read next | |
+|:---|:---|
+| [Changelog](CHANGELOG.md) | What shipped and when |
+| [Contributing](CONTRIBUTING.md) | How to send a change |
+| [The anti-slop charter](PR_REVIEW.md) | Why most pull requests here should delete something |
+| [Security](SECURITY.md) | What the secret guard covers, and how to report a hole |
 
-Distilled, stress-tested across dozens of real sessions, and unified natively from the sharpest ideas in the community:
-- `be-ambitious` (Felix Rieseberg), `robonuggets/gauntlet-loop`, `html-it`, `doctor-plus`
-- `Trystan-SA/product-engineer-skills`, `t3dotgg/tstack`, `snflkd/fluent-korean`
-- Karpathy `autoresearch`, Shopify `pi-autoresearch` & `Roast`, Dex Horthy (FIC), Mitchell Hashimoto (failure-first pruning), Boris Cherny (minimal hooks + LSP), Trail of Bits (secret guards), `DietrichGebert/ponytail`
+**Standing on shoulders.** hoodie borrows its best ideas from `be-ambitious` by Felix Rieseberg, `robonuggets/gauntlet-loop`, `html-it`, `doctor-plus`, `Trystan-SA/product-engineer-skills`, `t3dotgg/tstack`, `snflkd/fluent-korean`, `DietrichGebert/ponytail`, Karpathy's `autoresearch`, Shopify's `pi-autoresearch` and `Roast`, Dex Horthy, Mitchell Hashimoto, Boris Cherny, and Trail of Bits.
 
----
-
-<p align="center">
-  Built by <a href="https://github.com/AnnenkovLabs">AnnenkovLabs</a> · <a href="./PR_REVIEW.md">Anti-Slop PR Charter</a> · <a href="./CONTRIBUTING.md">Contributing</a> · <a href="./SECURITY.md">Security</a> · <a href="./LICENSE">MIT</a>
-</p>
+<p align="center"><br>Made by <a href="https://github.com/AnnenkovLabs">AnnenkovLabs</a> · <a href="LICENSE">MIT</a></p>

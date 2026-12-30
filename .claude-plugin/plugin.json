@@ -1,7 +1,7 @@
 {
   "name": "hoodie",
   "version": "1.0.0",
-  "description": "Zero-command, invisible-when-healthy native layer for Claude Code that kills the Examinee & Paperwork reflexes: 8 sub-15ms hooks, 5 progressive skills (Autoresearch, UX Craft, HTML Artifacts, Branch Ops, Context Audit), clean-room skeptic/unblocker subagents, and quiet telemetry.",
+  "description": "Claude works like someone is grading it. hoodie points it at the person who'll use the result, keeps your request alive through long chats, and gives one quiet nudge when work goes in circles. No commands to learn, no npm packages.",
   "author": {
     "name": "Oleksandr Annenkov",
     "url": "https://github.com/AnnenkovLabs"

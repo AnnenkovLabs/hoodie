@@ -4,7 +4,7 @@
 const path = require('path');
 const { readStdinJson } = require('./lib/state');
 
-// Boundary format validators only (Trail of Bits deterministic secret guard, <3ms, zero LLM).
+// Boundary format validators only (Trail of Bits deterministic secret guard, zero LLM).
 const SECRET_PATTERNS = [
   { name: 'private key block', re: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/ },
   { name: 'Anthropic API key', re: /\bsk-ant-api03-[A-Za-z0-9_-]{20,}\b/ },

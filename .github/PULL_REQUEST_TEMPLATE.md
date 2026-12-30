@@ -7,7 +7,7 @@
 ## 3. Non-Negotiable Budget & Architecture Check
 - [ ] Zero slash commands added
 - [ ] Zero external runtime dependencies added
-- [ ] Invisible on healthy turns (0 tokens injected, 0 UI noise, <15 ms command hook)
+- [ ] Invisible on healthy turns (0 tokens injected, 0 UI noise, <15 ms command hook on top of Node startup)
 - [ ] Zero domain/stack hardcoding (remains universal)
 - [ ] Zero regex heuristics on natural-language prose
 - [ ] Hard loop breaker preserved (`stop_hook_active`) for any blocking hook

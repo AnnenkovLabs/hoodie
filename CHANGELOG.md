@@ -8,7 +8,7 @@ Initial release of `hoodie` - a zero-command, invisible-when-healthy native laye
 - **8 native lifecycle hooks + quiet `AbovePrompt` UI mod** (pure Node.js stdlib, zero external deps, 0 tokens and 0 UI noise on healthy turns):
   - `SessionStart`: silent startup with automatic `< 72h` `.claude/handoff.md` pickup, verbatim goal re-anchoring after compaction, and Dumb-Zone Baton-Handoff guidance at `>= 3` compactions.
   - `UserPromptSubmit`: captures real user intent while filtering synthetic notifications (`<task-notification>`, `<system-reminder>`, subagent hand-backs, hook feedback).
-  - `PreToolUse`: deterministic `< 3 ms` secret and credential-file guard (`exit 2`, allows `.env.example`).
+  - `PreToolUse`: deterministic secret and credential-file guard (`exit 2`, allows `.env.example`).
   - `PostToolUse`: structural edit-churn guard (`>= 6` edits per file per turn across `Edit`, `Write`, and Git-tracked `Bash` diffs, ignoring shared parallel-agent diffs).
   - `PostToolUseFailure`: 3-strike consecutive failure-streak breaker that resets on any success.
   - `SubagentStop`: deterministic backpressure on `builder` subagents ensuring verification ran after the last edit (hard 1-push cap via `stop_hook_active`).
