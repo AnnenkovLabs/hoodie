@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "hoodie",
-  "description": "Put the hoodie on. A Claude Code plugin that points Claude at the person who'll use the result.",
+  "description": "Put the hoodie on. Kills Claude's timid Examinee and Paperwork reflexes so it ships like a fearless owner straight from the weights.",
   "owner": {
     "name": "Oleksandr Annenkov",
     "url": "https://github.com/AnnenkovLabs"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "hoodie",
-      "description": "Claude works like someone is grading it. hoodie points it at the person who'll use the result, keeps your request alive through long chats, and gives one quiet nudge when work goes in circles. No commands to learn, no npm packages.",
+      "description": "Claude works like an anxious student taking an exam. hoodie strips away the Examinee and Paperwork reflexes so it believes 10x leaps are doable, owns the core, and ships like it was trained that way from the weights - zero slash commands, zero npm packages.",
       "source": "./",
       "category": "productivity"
     }
