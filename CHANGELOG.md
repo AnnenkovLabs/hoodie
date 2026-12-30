@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 - 2026-12-31
+
+Added native **OpenAI Codex CLI** support (`gpt-6.2-sol` and `gpt-6.3-astra`) alongside Claude Code in one zero-dependency repository, calibrated from 106 real Sol/Astra rollout sessions, 31 Codex rollout memories, and 21 live A/B benchmark runs.
+
+### Highlights
+- **Native Codex plugin & self-hosted marketplace:** added `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` so Codex installs cleanly via `codex plugin marketplace add AnnenkovLabs/hoodie` + `codex plugin add hoodie@hoodie`.
+- **Model-calibrated Codex stance (`templates/AGENTS.md`):** targets the actual GPT/Sol/Astra weight reflexes instead of copying Claude's rubric verbatim - unmasks **The Literal-Spec reflex** (closing formal checkboxes while staying blind to the live user, venue, or visual composition) and **The Zero-Cost-Effort reflex** (no stopping brake: 35-140 tool-call grinding, 4k-char walls of text, idle waiting on background subagents, em dashes), with selective non-bloating skill triggers.
+- **Dual-harness zero-dep hooks (`hooks/codex-hooks.json` + upgraded `hooks/*.js`):**
+  - `PreToolUse` (`secret-guard.js`): now also inspects Codex `apply_patch` payloads and protects `~/.codex/auth.json`.
+  - `PostToolUse` (`churn-guard.js`): adds `apply_patch` file-churn tracking, Codex 3-strike failure-streak detection on non-zero `tool_response` exits, and a once-per-turn **35-call Grind-Cap nudge** for Codex turns.
+  - `SessionStart` (`session-start.js`): auto-picks up `.codex/handoff.md` alongside `.claude/handoff.md` and uses harness-native wording on compaction anchors.
+  - `state.js`: supports `CODEX_HOME` state isolation alongside `CLAUDE_CONFIG_DIR`.
+- **Updated tests & CI:** expanded `tests/hooks.test.js` with full Codex subprocess coverage and added `templates/AGENTS.md` + `.codex-plugin/` + `.agents/` validation to `.github/workflows/ci.yml`.
+
 ## 1.0.0 - 2026-12-30
 
 Initial release of `hoodie` - a zero-command, invisible-when-healthy native layer for Claude Code built to eliminate the **Examinee** and **Paperwork** reflexes.

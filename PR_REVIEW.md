@@ -23,11 +23,11 @@ Reviewers must understand where each responsibility lives and reject anything pl
 
 | Layer | Location | Loaded | Responsibility | Hard Budget |
 |---|---|---|---|---|
-| **1. Stance & Routing** | `templates/CLAUDE.md` | Every turn | Unmask `Examinee`/`Paperwork`, universal owner principles ordered by primacy/recency U-curve, and the final standalone skill router line. | **<= 5,000 B** hard cap. No stack/domain specifics. |
+| **1. Stance & Routing** | `templates/CLAUDE.md`, `templates/AGENTS.md` | Every turn | Model-calibrated stance: Claude (`CLAUDE.md`) unmasks `Examinee`/`Paperwork`; Codex (`AGENTS.md`) unmasks `Literal-Spec` & `Zero-Cost-Effort`. Universal rules ordered by primacy/recency U-curve + skill triggers. | **<= 5,000 B** hard cap per file. No stack/domain specifics. |
 | **2. Output Style** | `output-styles/*.md` | Every turn (opt-in) | Natural voice, syntax, scannable layout (`keep-coding-instructions: true`). Zero workflow rules or `CLAUDE.md` duplicates. | **<= 3,500 B** per style. |
 | **3. Progressive Skills** | `skills/*/SKILL.md` | On demand only | Rare, high-leverage situational workflows (`autoresearch`, `ux-craft`, `html-artifact`, `branch-ops`, `context-audit`). Zero slash commands. | Only for workflows too specific for always-on context. |
 | **4. Clean-Room Subagents** | `agents/*.md`, `templates/builder.md` | On demand only | Same-family (`model: inherit`, `effort: high`). `skeptic` & `unblocker` MUST keep `omitClaudeMd: true` (clean eyes). `builder` inherits `CLAUDE.md` and MUST NOT repeat it. | No role-playing agile personas (`PM`, `Analyst`, `Scrum Master`). |
-| **5. Deterministic Runtime Hooks + Quiet UI Mod** | `hooks/*.js`, `hooks/lifecycle.json`, `hooks/register.tsx` | Event-driven | Pure Node.js stdlib (<15 ms on top of Node startup), zero external deps. 8 hooks (`SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `SubagentStop`, `PreCompact`, `Stop`) + invisible-when-healthy `AbovePrompt` telemetry. | **0 ms noticeable lag, 0 tokens injected, 0 UI shown** on healthy turns. |
+| **5. Deterministic Runtime Hooks + Quiet UI Mod** | `hooks/*.js`, `hooks/lifecycle.json`, `hooks/codex-hooks.json`, `hooks/register.tsx` | Event-driven | Pure Node.js stdlib (<15 ms on top of Node startup), zero external deps. Dual-harness hooks for Claude Code and Codex CLI (including Codex `apply_patch` guards, `PostToolUse` failure streaks, and 35-call Grind-Cap) + invisible-when-healthy `AbovePrompt` telemetry. | **0 ms noticeable lag, 0 tokens injected, 0 UI shown** on healthy turns. |
 
 ### Exact Hook Mechanics (Invariants That Must Never Break)
 

@@ -1,0 +1,41 @@
+{
+  "name": "hoodie",
+  "version": "1.1.0",
+  "description": "Sol and Astra are relentless engineers, until they check formal boxes without feeling the live user or burn 45 commands polishing +2%. hoodie strips away the Literal-Spec and Zero-Cost-Effort reflexes so Codex ships cleanly straight from the weights - zero slash commands, zero npm packages.",
+  "author": {
+    "name": "Oleksandr Annenkov",
+    "url": "https://github.com/AnnenkovLabs"
+  },
+  "homepage": "https://github.com/AnnenkovLabs/hoodie",
+  "repository": "https://github.com/AnnenkovLabs/hoodie",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "codex-plugin",
+    "openai-codex",
+    "hooks",
+    "skills",
+    "autoresearch",
+    "anti-slop",
+    "ux-engineering",
+    "context-engineering",
+    "zero-dependencies"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex-hooks.json",
+  "interface": {
+    "displayName": "hoodie",
+    "shortDescription": "Kill Codex over-grinding, proxy substitutes, and leaked caveats",
+    "longDescription": "Zero-command stance, progressive skills, and silent Node.js hooks for OpenAI Codex (Sol and Astra): stops over-grinding once verified, keeps offline proxies and GPT-slop out of real builds, blocks secret leaks, and keeps public output clean.",
+    "developerName": "AnnenkovLabs",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/AnnenkovLabs/hoodie",
+    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png"
+  }
+}

@@ -6,6 +6,8 @@ const { emptyState, readState, readStdinJson, writeState } = require('./lib/stat
 const SYNTHETIC_PREFIXES = [
   '<task-notification>',
   '<system-reminder>',
+  '<environment_context>',
+  '# AGENTS.md instructions for',
   'Another Claude session sent a message:',
   'Goal check-in:',
   'Stop hook feedback:',
@@ -37,6 +39,8 @@ function handleTurnStart(payload) {
     warnedFiles: [],
     churnFile: '',
     churnCount: 0,
+    turnTools: 0,
+    grindWarned: false,
     failStreak: 0,
     failWarned: false,
   });

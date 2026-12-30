@@ -9,6 +9,7 @@ const crypto = require('crypto');
 const STALE_MS = 7 * 24 * 60 * 60 * 1000;
 const CHURN_THRESHOLD = 6;
 const FAIL_STREAK_THRESHOLD = 3;
+const GRIND_THRESHOLD = 35;
 const MAX_GOAL_CHARS = 800;
 
 function getClaudeDir() {
@@ -16,7 +17,16 @@ function getClaudeDir() {
 }
 
 function getStateDir() {
+  if (process.env.CLAUDE_CONFIG_DIR) return path.join(process.env.CLAUDE_CONFIG_DIR, 'hoodie-sessions');
+  if (process.env.CODEX_HOME) return path.join(process.env.CODEX_HOME, 'hoodie-sessions');
   return path.join(getClaudeDir(), 'hoodie-sessions');
+}
+
+function isCodexPayload(payload) {
+  if (payload && typeof payload.model === 'string' && /^(?:gpt-|o[134])/i.test(payload.model.trim())) {
+    return true;
+  }
+  return Boolean(process.env.CODEX_HOME && !process.env.CLAUDE_CONFIG_DIR);
 }
 
 function safeSessionId(sessionId) {
@@ -44,6 +54,8 @@ function emptyState(sessionId) {
     warnedFiles: [],
     churnFile: '',
     churnCount: 0,
+    turnTools: 0,
+    grindWarned: false,
     failStreak: 0,
     failWarned: false,
     updatedAt: Date.now(),
@@ -77,6 +89,8 @@ function readState(sessionId) {
         : [],
       churnFile: typeof parsed.churnFile === 'string' ? parsed.churnFile : '',
       churnCount: Number.isInteger(parsed.churnCount) && parsed.churnCount >= 0 ? parsed.churnCount : 0,
+      turnTools: Number.isInteger(parsed.turnTools) && parsed.turnTools >= 0 ? parsed.turnTools : 0,
+      grindWarned: parsed.grindWarned === true,
       failStreak: Number.isInteger(parsed.failStreak) && parsed.failStreak >= 0 ? parsed.failStreak : 0,
       failWarned: parsed.failWarned === true,
       updatedAt: Number.isFinite(parsed.updatedAt) ? parsed.updatedAt : Date.now(),
@@ -101,6 +115,8 @@ function writeState(sessionId, state) {
       : [],
     churnFile: typeof state.churnFile === 'string' ? state.churnFile : '',
     churnCount: Number.isInteger(state.churnCount) && state.churnCount >= 0 ? state.churnCount : 0,
+    turnTools: Number.isInteger(state.turnTools) && state.turnTools >= 0 ? state.turnTools : 0,
+    grindWarned: state.grindWarned === true,
     failStreak: Number.isInteger(state.failStreak) && state.failStreak >= 0 ? state.failStreak : 0,
     failWarned: state.failWarned === true,
     updatedAt: Date.now(),
@@ -170,10 +186,12 @@ function writeJsonOut(obj) {
 module.exports = {
   CHURN_THRESHOLD,
   FAIL_STREAK_THRESHOLD,
+  GRIND_THRESHOLD,
   MAX_GOAL_CHARS,
   emptyState,
   getClaudeDir,
   getStateDir,
+  isCodexPayload,
   pruneStaleStates,
   readState,
   readStdinJson,

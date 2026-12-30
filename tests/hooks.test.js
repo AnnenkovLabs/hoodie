@@ -199,6 +199,108 @@ try {
   runHook('session-start.js', { session_id: 's1', source: 'clear' });
   assert.strictEqual(runHook('session-start.js', { session_id: 's1', source: 'compact' }), null);
 
+  // 8. Codex CLI dual-harness checks: CODEX_HOME state isolation, apply_patch secret/churn guard, PostToolUse failure streak, Grind-Cap, .codex/handoff.md.
+  const tmpCodexHome = fs.mkdtempSync(path.join(os.tmpdir(), 'hoodie-codex-test-'));
+  const codexEnv = { ...process.env, CODEX_HOME: tmpCodexHome };
+  delete codexEnv.CLAUDE_CONFIG_DIR;
+  function runCodexHook(script, payload) {
+    const out = execFileSync(process.execPath, [path.join(HOOKS_DIR, script)], {
+      input: JSON.stringify(payload),
+      env: codexEnv,
+      encoding: 'utf8',
+      timeout: 5000,
+    });
+    return out.trim() ? JSON.parse(out) : null;
+  }
+  function runCodexHookRaw(script, payload) {
+    try {
+      const out = execFileSync(process.execPath, [path.join(HOOKS_DIR, script)], {
+        input: JSON.stringify(payload),
+        env: codexEnv,
+        encoding: 'utf8',
+        timeout: 5000,
+      });
+      return { code: 0, stdout: out, stderr: '' };
+    } catch (err) {
+      return { code: err.status, stdout: String(err.stdout || ''), stderr: String(err.stderr || '') };
+    }
+  }
+  try {
+    // 8a. Secret guard blocks .codex/auth.json and hardcoded keys inside apply_patch.
+    const blockedCodexAuth = runCodexHookRaw('secret-guard.js', {
+      model: 'gpt-6.3-astra',
+      tool_name: 'apply_patch',
+      tool_input: { patch: '*** Begin Patch\n*** Update File: /srv/.codex/auth.json\n+{"token":"x"}\n*** End Patch' },
+    });
+    assert.strictEqual(blockedCodexAuth.code, 2);
+    assert.ok(blockedCodexAuth.stderr.includes('Codex auth'));
+
+    const blockedPatchKey = runCodexHookRaw('secret-guard.js', {
+      model: 'gpt-6.2-sol',
+      tool_name: 'apply_patch',
+      tool_input: { patch: '*** Begin Patch\n*** Update File: src/api.ts\n+const k = "sk-proj-abcdefghijklmnopqrstuvwxyz1234";\n*** End Patch' },
+    });
+    assert.strictEqual(blockedPatchKey.code, 2);
+    assert.ok(blockedPatchKey.stderr.includes('OpenAI project key'));
+
+    // 8b. apply_patch file churn triggers at 6th edit with Codex clean-room wording (not Claude hoodie:unblocker).
+    runCodexHook('turn-state.js', { session_id: 'cx1', model: 'gpt-6.3-astra', prompt: 'Fix search ranking' });
+    const patchPayload = {
+      session_id: 'cx1',
+      model: 'gpt-6.3-astra',
+      tool_name: 'apply_patch',
+      tool_input: { patch: '*** Begin Patch\n*** Update File: src/search.js\n+const x = 1;\n*** End Patch' },
+      tool_response: { exit_code: 0 },
+    };
+    for (let i = 1; i <= 5; i++) assert.strictEqual(runCodexHook('churn-guard.js', patchPayload), null);
+    const cxChurn = runCodexHook('churn-guard.js', patchPayload);
+    assert.ok(cxChurn && cxChurn.hookSpecificOutput.additionalContext.includes('CHURN SIGNAL'));
+    assert.ok(cxChurn.hookSpecificOutput.additionalContext.includes('search.js 6 times'));
+    assert.ok(cxChurn.hookSpecificOutput.additionalContext.includes('fresh clean-room subagent'));
+
+    // 8c. Codex PostToolUse failure streak fires ONCE at 3 consecutive non-zero exit codes, resets on 0.
+    runCodexHook('turn-state.js', { session_id: 'cx2', model: 'gpt-6.2-sol', prompt: 'Run tests' });
+    const failCmd = { session_id: 'cx2', model: 'gpt-6.2-sol', tool_name: 'exec_command', tool_input: { command: 'false' }, tool_response: { exit_code: 1 } };
+    assert.strictEqual(runCodexHook('churn-guard.js', failCmd), null);
+    assert.strictEqual(runCodexHook('churn-guard.js', failCmd), null);
+    const cxFail3 = runCodexHook('churn-guard.js', failCmd);
+    assert.ok(cxFail3 && cxFail3.hookSpecificOutput.additionalContext.includes('FAILURE-STREAK SIGNAL: 3 consecutive'));
+    assert.strictEqual(runCodexHook('churn-guard.js', failCmd), null);
+    assert.strictEqual(
+      runCodexHook('churn-guard.js', { session_id: 'cx2', model: 'gpt-6.2-sol', tool_name: 'exec_command', tool_input: { command: 'true' }, tool_response: { exit_code: 0 } }),
+      null
+    );
+
+    // 8d. Codex Grind-Cap fires ONCE on 35th tool call in one turn and resets on a new user prompt.
+    runCodexHook('turn-state.js', { session_id: 'cx3', model: 'gpt-6.3-astra', prompt: 'Optimize index' });
+    const okCmd = { session_id: 'cx3', model: 'gpt-6.3-astra', tool_name: 'exec_command', tool_input: { command: 'node bench.js' }, tool_response: { exit_code: 0 } };
+    for (let i = 1; i <= 34; i++) assert.strictEqual(runCodexHook('churn-guard.js', okCmd), null, `call ${i} should not grind-warn`);
+    const grind35 = runCodexHook('churn-guard.js', okCmd);
+    assert.ok(grind35 && grind35.hookSpecificOutput.additionalContext.includes('GRIND CHECK: 35 tool calls'));
+    assert.strictEqual(runCodexHook('churn-guard.js', okCmd), null, 'grind check must fire at most once per turn');
+    runCodexHook('turn-state.js', { session_id: 'cx3', model: 'gpt-6.3-astra', prompt: 'Now write summary' });
+    assert.strictEqual(runCodexHook('churn-guard.js', okCmd), null);
+
+    // 8e. .codex/handoff.md auto-pickup and Codex compaction anchor wording.
+    const cxRepo = fs.mkdtempSync(path.join(os.tmpdir(), 'hoodie-cx-handoff-'));
+    try {
+      fs.mkdirSync(path.join(cxRepo, '.codex'), { recursive: true });
+      fs.writeFileSync(path.join(cxRepo, '.codex', 'handoff.md'), '# Handoff\nResume search refactor.\n');
+      const cxHandoff = runCodexHook('session-start.js', { session_id: 'cx4', model: 'gpt-6.3-astra', source: 'startup', cwd: cxRepo });
+      assert.ok(cxHandoff && cxHandoff.hookSpecificOutput.additionalContext.includes('HANDOFF PRESENT: .codex/handoff.md'));
+    } finally {
+      fs.rmSync(cxRepo, { recursive: true, force: true });
+    }
+    runCodexHook('pre-compact.js', { session_id: 'cx1', model: 'gpt-6.3-astra' });
+    runCodexHook('pre-compact.js', { session_id: 'cx1', model: 'gpt-6.3-astra' });
+    runCodexHook('pre-compact.js', { session_id: 'cx1', model: 'gpt-6.3-astra' });
+    const cxCompact3 = runCodexHook('session-start.js', { session_id: 'cx1', model: 'gpt-6.3-astra', source: 'compact' });
+    assert.ok(cxCompact3 && cxCompact3.hookSpecificOutput.additionalContext.includes('.codex/handoff.md'));
+    assert.ok(fs.existsSync(path.join(tmpCodexHome, 'hoodie-sessions', 'cx1.json')));
+  } finally {
+    fs.rmSync(tmpCodexHome, { recursive: true, force: true });
+  }
+
   console.log('ALL NATIVE HOODIE HOOK TESTS PASSED');
 } finally {
   fs.rmSync(tmpHome, { recursive: true, force: true });

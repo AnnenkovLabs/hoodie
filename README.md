@@ -7,19 +7,23 @@
 </picture>
 
 <p>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.0-E4622A?style=flat-square" alt="Version 1.0.0"></a>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/made%20for-Claude%20Code-2B2F36?style=flat-square" alt="Made for Claude Code"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.0-E4622A?style=flat-square" alt="Version 1.1.0"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/made%20for-Claude%20Code%20%26%20Codex-2B2F36?style=flat-square" alt="Made for Claude Code and Codex"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2B2F36?style=flat-square" alt="MIT License"></a>
 </p>
 
-<h3>Claude works like someone is grading it. Put the hoodie on.</h3>
+<h3>Claude plays it too safe. Codex over-grinds. Put the hoodie on.</h3>
 
-<p>We don't need smarter models anymore. We need better harnesses. <strong>hoodie</strong> strips away Claude's timid, exam-taking attitude so it believes 10x leaps are doable, works like an owner, and feels that way straight from the weights - with zero slash commands.</p>
+<p>We don't need smarter models anymore. We need better harnesses. <strong>hoodie</strong> kills the exact post-training reflexes holding each model back - Examinee timidity on Claude, over-grinding and offline proxies on Codex (Sol &amp; Astra) - so both work like an owner straight from the weights, with zero slash commands.</p>
 
 </div>
 
 ```bash
+# Claude Code
 claude plugin install hoodie --marketplace AnnenkovLabs/hoodie
+
+# OpenAI Codex CLI
+codex plugin marketplace add AnnenkovLabs/hoodie && codex plugin add hoodie@hoodie
 ```
 
 <br>
@@ -98,14 +102,14 @@ You can now rewind up to 30 seconds of a match and keep playing from that point.
 
 <table>
   <tr>
-    <td width="33%"><a href="#two-reflexes-holding-claude-back"><strong>Two reflexes killed</strong></a><br>Why Opus plays it too safe by default</td>
-    <td width="33%"><a href="#the-owner-rules"><strong>The owner rules</strong></a><br>Self-belief, bold sweeps, zero AI slop</td>
-    <td width="33%"><a href="#the-right-playbook-opens-by-itself"><strong>Five playbooks</strong></a><br>Zero commands; they load when needed</td>
+    <td width="33%"><a href="#two-reflexes-holding-claude-back"><strong>Model-calibrated reflexes</strong></a><br>Why Claude and Codex need different stances</td>
+    <td width="33%"><a href="#the-owner-rules"><strong>The owner rules</strong></a><br>Self-belief, live reality, zero AI slop</td>
+    <td width="33%"><a href="#the-right-playbook-opens-by-itself"><strong>Five playbooks</strong></a><br>Zero commands; shared across both CLIs</td>
   </tr>
   <tr>
     <td><a href="#two-pairs-of-fresh-eyes"><strong>Fresh eyes</strong></a><br>Clean-room judge and deadlock breaker</td>
-    <td><a href="#quiet-safety-net-underneath"><strong>Quiet safety net</strong></a><br>Silent memory, loop, and secret guards</td>
-    <td><a href="#quick-start"><strong>Quick start</strong></a><br>Two commands, then talk as usual</td>
+    <td><a href="#quiet-safety-net-underneath"><strong>Quiet safety net</strong></a><br>Silent memory, loop, grind, and secret guards</td>
+    <td><a href="#quick-start"><strong>Quick start</strong></a><br>Two commands for Claude Code or Codex</td>
   </tr>
 </table>
 
@@ -126,7 +130,18 @@ Every frustrating habit comes from two post-training defaults baked into its wei
 - **The Examinee reflex (grader-pleasing / CYA):** working like an anxious office employee taking a test instead of serving the live human on the other side. That single reflex causes timid micro-patches, lecturing, unrequested nanny locks, performative over-corrections (*"look, I addressed your note!"*), fixing only the one example you cited, Potemkin facades that look fine from one angle, and leaking internal disclaimers into public copy.
 - **The Paperwork reflex (abstractions over reality):** living in stale docs, squinted screenshots, walls of text, and headless proxies instead of live running code, real reference source/CSS, and raw primary data.
 
-Most harnesses try to fix this by bolting on 25 slash commands, Agile roleplay (`PM -> Analyst -> QA`), and 15 KB prompt rubrics - which only **feed the Examinee reflex** and turn Claude into a checklist robot. **hoodie does the opposite:** it names both reflexes bluntly, gives Claude an owner's mindset, and stays invisible so it feels like the model was trained this way from the weights.
+Most harnesses try to fix this by bolting on 25 slash commands, Agile roleplay (`PM -> Analyst -> QA`), and 15 KB prompt rubrics - which only **feed the Examinee reflex** and turn Claude into a checklist robot. **hoodie does the opposite:** it names each model's real reflexes bluntly, gives it an owner's mindset, and stays invisible so it feels like the model was trained this way from the weights.
+
+### Why Codex (Sol & Astra) gets its own stance
+
+One universal prompt for every model backfires. Auditing 106 real `gpt-6.2-sol` and `gpt-6.3-astra` sessions plus 21 live A/B runs showed that GPT models do **not** suffer from Opus's timidity - Astra already sweeps 5/5 sibling modules and hits 40x-137x search speedups out of the box. Pushing Claude's `MANDATORY` skill router onto Astra made it burn 45+ commands polishing tiny deltas.
+
+Codex has **two different weight reflexes**, so `templates/AGENTS.md` and `hooks/codex-hooks.json` counter them directly:
+
+| Model family | What holds it back in real sessions | What hoodie counters with |
+|:---|:---|:---|
+| **Claude (Opus)** (`templates/CLAUDE.md`) | **Examinee + Paperwork:** timid +5% micro-patches, literal 1-example fixes, nanny locks, Potemkin checks, leaked CYA disclaimers | Self-belief, bold systemic sweeps, real end-to-end checks, clean public output, 1-push Stop guard |
+| **Codex (Sol & Astra)** (`templates/AGENTS.md`) | **Literal-Spec + Zero-Cost-Effort:** solving formal checkboxes without feeling the human on the other side (bolted-on shaders, synthetic offline stand-ins instead of live camera/app, dev-laptop caveats leaked into public copy) and having no stopping brake (35-140 tool calls, 4k-char dumps, 100% em dashes in Russian) | Live reality first, design for human eyes, stop once verified (**35-call Grind-Cap hook**), clean public copy, selective non-bloating skills, `-20%` shell calls on matched tasks and `0/7` vs `8/8` em dashes |
 
 ## The owner rules
 
@@ -182,8 +197,8 @@ After three hours in the same code, nobody sees it clearly. Claude can pull in a
 The attitude and rules above do almost all the work. Underneath them, hoodie keeps a silent layer of runtime hooks that costs zero UI and zero injected tokens on healthy turns - stepping in only when a long session actually drifts:
 
 - **Your request survives long chats:** your first request and latest instruction come back verbatim after every compaction (ignoring background `<task-notification>` noise so they never get wiped). By the third compaction, hoodie suggests a short `.claude/handoff.md` baton and automatically picks it up in a fresh session for 72 hours.
-- **Breaks blind loops once:** nudges Claude once on the 6th edit to the same file in one turn (including Git-tracked `Bash` script edits) or the 3rd consecutive tool failure, giving explicit permission to rethink instead of guessing.
-- **Keeps secrets and stops honest:** blocks direct writes to live `.env*`, SSH keys, and hardcoded live provider tokens (`.env.example` still works); pushes back once if Claude stops halfway or if a `builder` subagent edits files without running a check, while instantly approving turns waiting on background tasks.
+- **Breaks blind loops and over-grinding once:** nudges once on the 6th edit to the same file in one turn (covering `Edit`, `Write`, Codex `apply_patch`, and Git-tracked `Bash` diffs), on the 3rd consecutive tool failure, or on Codex's 35th tool call in a single turn (**Grind-Cap**) so Sol and Astra ship once verified instead of polishing forever.
+- **Keeps secrets and stops honest:** blocks direct writes to live `.env*`, SSH keys, `.claude/.credentials.json`, `.codex/auth.json`, and hardcoded live provider tokens (`.env.example` still works); on Claude, pushes back once if Opus stops halfway or if a `builder` subagent skips verification, while instantly approving background waits.
 
 <details>
 <summary>See how the quiet safety net looks (memory, sleeve tugs, and specs)</summary>
@@ -239,36 +254,57 @@ The attitude and rules above do almost all the work. Underneath them, hoodie kee
 
 ## Quick start
 
+### Claude Code
+
 **1. Install the plugin.** Brings the five adaptive playbooks, the clean-room skeptic and unblocker, and the silent safety net.
 
 ```bash
 claude plugin install hoodie --marketplace AnnenkovLabs/hoodie
 ```
 
-**2. Add the attitude (the main event).** This is what overrides the Examinee and Paperwork reflexes and turns on automatic playbook routing. It appends cleanly to your existing `CLAUDE.md` without overwriting anything:
+**2. Add the attitude (the main event).** Appends cleanly to your existing `CLAUDE.md` without overwriting anything:
 
 ```bash
 printf '\n' | cat - ~/.claude/plugins/marketplaces/hoodie/templates/CLAUDE.md >> ~/.claude/CLAUDE.md
 ```
 
-Start a new session and talk to Claude the way you always do.
+### OpenAI Codex CLI (Sol & Astra)
+
+**1. Install the native Codex plugin.** Registers the five progressive skills and the Codex hooks (`apply_patch` secret/churn guards, 3-strike failure breaker, 35-call Grind-Cap, `.codex/handoff.md` pickup):
+
+```bash
+codex plugin marketplace add AnnenkovLabs/hoodie
+codex plugin add hoodie@hoodie
+```
+
+**2. Add the Codex-calibrated attitude.** Appends cleanly to your `~/.codex/AGENTS.md` without overwriting anything:
+
+```bash
+printf '\n' | cat - "$(ls -td ~/.codex/plugins/cache/hoodie/hoodie/*/templates/AGENTS.md | head -n 1)" >> ~/.codex/AGENTS.md
+```
+
+Start a new session and talk to Claude or Codex the way you always do.
 
 <details>
 <summary><strong>Extras:</strong> a disciplined slice builder, a Russian and Ukrainian voice, real compiler eyes</summary>
 
 <br>
 
-**A tight slice helper (`builder`).** Takes one small parallel or mechanical slice without turning into a multi-compaction marathon, and verifies before handing back:
+**A tight slice helper (`builder`, Claude Code).** Takes one small parallel or mechanical slice without turning into a multi-compaction marathon, and verifies before handing back:
 
 ```bash
 mkdir -p ~/.claude/agents && cp ~/.claude/plugins/marketplaces/hoodie/templates/builder.md ~/.claude/agents/builder.md
 ```
 
-**Warm, natural Russian and Ukrainian.** Add this to `~/.claude/settings.json`:
-
-```json
-{ "outputStyle": "hoodie:natural-russian" }
-```
+**Warm, natural Russian and Ukrainian (zero em dashes).**
+- **Claude Code:** add to `~/.claude/settings.json`:
+  ```json
+  { "outputStyle": "hoodie:natural-russian" }
+  ```
+- **Codex CLI:** append the style body straight into `~/.codex/AGENTS.md`:
+  ```bash
+  awk 'BEGIN{p=0} /^---$/{c++; if(c==2){p=1; next}} p' "$(ls -td ~/.codex/plugins/cache/hoodie/hoodie/*/output-styles/natural-russian.md | head -n 1)" >> ~/.codex/AGENTS.md
+  ```
 
 **Real compiler eyes instead of guessing via grep.** hoodie pairs cleanly with official LSP plugins: `typescript-lsp`, `rust-analyzer-lsp`, `pyright-lsp`, and `jdtls-lsp`.
 
@@ -280,10 +316,14 @@ mkdir -p ~/.claude/agents && cp ~/.claude/plugins/marketplaces/hoodie/templates/
 <br>
 
 ```bash
+# Claude Code
 claude plugin uninstall hoodie
+
+# Codex CLI
+codex plugin remove hoodie@hoodie
 ```
 
-Then delete the part of `~/.claude/CLAUDE.md` from `# Default stance` down to the line that starts with `**MANDATORY:`.
+Then delete the `# Default stance` block you appended to `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
 
 </details>
 

@@ -9,7 +9,7 @@ version: 1.0.0
 Modern frontier models need far less prompt micromanagement than earlier generations (Anthropic cut ~80% of Claude Code's own system prompt for Claude 5). Audit workspace context by **principles, not surface keyword matching**, and never soften intentional hard safety/money/backup/destructive rules.
 
 ## Part 1 - Built-in checkup
-Run `claude doctor` with a 60s timeout if non-interactive. If it requires an interactive terminal or hangs, note that the user can run `/doctor` directly and proceed immediately to Part 2.
+Run `claude doctor` (on Claude Code) or `codex doctor` (on Codex CLI) with a 60s timeout if non-interactive. If it requires an interactive terminal or hangs, note that the user can run `/doctor` directly and proceed immediately to Part 2.
 
 ## Part 2 - Audit the actually loaded context tree
 Map everything the agent actually loads (always-on guidance files like `CLAUDE.md`/`AGENTS.md`, output styles, skills, hooks, rules, memory indexes - excluding VCS internals, backups, `node_modules`, caches, and generated artifacts). Evaluate against all 6 shifts:
