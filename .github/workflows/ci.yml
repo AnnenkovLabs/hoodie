@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run deterministic hook test suite
+        run: node tests/hooks.test.js
+
+      - name: Enforce anti-slop budgets, JSON validity, and hygiene invariants
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, sys
+
+          # 1. Zero runtime npm dependencies
+          assert not os.path.exists("package.json"), "Runtime package.json is forbidden (zero-dep invariant)"
+          assert not os.path.exists("commands"), "Slash commands directory is forbidden (zero-command invariant)"
+
+          # 2. Hard always-on byte budgets
+          claude_sz = os.path.getsize("templates/CLAUDE.md")
+          assert claude_sz <= 5000, f"templates/CLAUDE.md exceeds 5000B budget ({claude_sz}B)"
+          for st in glob.glob("output-styles/*.md"):
+              sz = os.path.getsize(st)
+              assert sz <= 3500, f"{st} exceeds 3500B budget ({sz}B)"
+
+          # 3. Validate JSON, ban em dashes (U+2014), ban leaked local home paths
+          import re
+          leaked_home = re.compile(r"(?:/home/|/Users/)[A-Za-z0-9._-]+/")
+          files = []
+          for pat in ("**/*", ".claude-plugin/*", ".github/**/*"):
+              files.extend(glob.glob(pat, recursive=True))
+          for p in sorted(set(files)):
+              if not os.path.isfile(p) or p.startswith(".git/") or p.endswith((".png", ".jpg", ".webp")):
+                  continue
+              txt = open(p, encoding="utf-8").read()
+              assert "\u2014" not in txt, f"Em dash (U+2014) found in {p}"
+              if p != ".github/workflows/ci.yml":
+                  assert not leaked_home.search(txt), f"Local home path leaked in {p}"
+              if p.endswith(".json"):
+                  json.loads(txt)
+
+          print(f"ALL ANTI-SLOP GATES PASSED (templates/CLAUDE.md={claude_sz}B)")
+          PY

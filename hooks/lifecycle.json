@@ -1,0 +1,97 @@
+{
+  "description": "Zero-command native lifecycle hooks: automatic compaction anchoring, edit-churn detection, and adaptive semantic Stop evaluation.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/turn-state.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/secret-guard.js\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/churn-guard.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/failure-guard.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/subagent-guard.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/pre-compact.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Evaluate whether the assistant may stop now. Input payload: $ARGUMENTS\n\nHARD LOOP BREAKER: If stop_hook_active is true in the input payload, you MUST return {\"ok\": true, \"reason\": \"Already nudged once this turn\"}. Never block twice in a row.\n\nAPPROVE IMMEDIATELY (ok: true) for:\n- Ordinary questions, explanations, discussions, brainstorming, or clarifications.\n- Intentionally yielding the turn to wait for an already-launched background command or subagent to finish (never force polling or nag about work currently running in the background).\n- Genuinely blocked work needing a real user product, permission, cost, or irreversible decision.\n- Completed tasks solidly verified against an external judge (including an ambitious target honestly attempted with real numbers).\n\nBLOCK (ok: false) ONLY if the assistant clearly hit one of these failure modes:\n1. Timid self-efficacy / premature surrender: treated an ambitious goal as impossible or 'already squeezed' or settled for a safe micro-patch without checking the raw primary data, real instruments, or theoretical ceiling (Altitude/Depth/Range).\n2. Needless mid-work pause: finished step 1 of an already-requested multi-step task and stopped to ask 'should I continue?' when no background work is running and no real user decision is needed.\n3. All-or-nothing discard: threw away a major win because of one narrow solvable edge case instead of keeping the win where it holds cleanly and adapting the edge case.\n4. Examinee / Paperwork failure: graded its own work in prose or invented readiness percentages without verifying end-to-end under real conditions, optimized only a fixed proxy/angle while leaving broken junk off-camera, patched only the one example the user named instead of the whole systemic class, leaked internal caveats or placeholders into public output, or left an unresolved showstopper.\n\nIf blocking, give a sharp, concrete one-paragraph nudge telling the assistant what raw data, instrument, real end-to-end check, class-wide fix, or bolder simplification to run right now (aim for better, not bigger).",
+            "timeout": 25
+          }
+        ]
+      }
+    ]
+  }
+}

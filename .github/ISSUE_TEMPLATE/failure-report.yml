@@ -1,0 +1,41 @@
+name: Model Failure Mode Report
+description: Report a real, recurring Claude failure mode that hoodie failed to prevent.
+title: "[failure]: "
+labels: ["failure-mode"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `hoodie` follows **failure-first pruning**: we only add or adjust a rule/hook when a concrete, reproducible model failure bypassed existing layers.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Concrete failure evidence
+      description: Paste the exact behavior, transcript excerpt, or reproduction steps (redact any secrets).
+      placeholder: What did you ask, what did Claude do wrong, and how did it fail?
+    validations:
+      required: true
+  - type: dropdown
+    id: reflex
+    attributes:
+      label: Which root reflex or layer broke?
+      options:
+        - Examinee reflex (CYA / lecturing / Potemkin proxy / symptom-only patch)
+        - Paperwork reflex (stale docs / text walls / ignoring live code)
+        - Loop / context rot (churn, failure streak, compaction drift)
+        - Subagent discipline (builder / skeptic / unblocker)
+        - Skill routing (skill failed to trigger or misfired)
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected owner-mode behavior
+      description: What should a sharp owner have done instead?
+    validations:
+      required: true
+  - type: textarea
+    id: minimal_fix
+    attributes:
+      label: Smallest possible fix (optional)
+      description: Can an existing line be sharpened or deleted rather than adding a new hook or rule?

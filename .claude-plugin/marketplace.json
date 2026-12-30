@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "hoodie",
+  "description": "Put the hoodie on. Zero-command, invisible-when-healthy native layer for Claude Code that kills the Examinee & Paperwork reflexes.",
+  "owner": {
+    "name": "Oleksandr Annenkov",
+    "url": "https://github.com/AnnenkovLabs"
+  },
+  "plugins": [
+    {
+      "name": "hoodie",
+      "description": "Kills Claude's Examinee & Paperwork reflexes without a single slash command: 8 native hooks, 5 progressive skills, clean-room skeptic/unblocker subagents, and invisible-when-healthy telemetry.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

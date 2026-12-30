@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read PR Review & Anti-Slop Charter first
+    url: https://github.com/AnnenkovLabs/hoodie/blob/main/PR_REVIEW.md
+    about: Every rule or hook must trace to a real reproducible failure. Read this before proposing additions.

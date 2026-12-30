@@ -1,0 +1,42 @@
+name: Hook / Plugin Bug
+description: Report a deterministic bug in hooks, UI telemetry, tests, or plugin installation.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Claude Code & hoodie versions
+      placeholder: e.g. Claude Code 2.1.x, hoodie 1.0.0, Linux / macOS / Windows
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - hooks/session-start.js
+        - hooks/turn-state.js
+        - hooks/secret-guard.js
+        - hooks/churn-guard.js
+        - hooks/failure-guard.js
+        - hooks/subagent-guard.js
+        - hooks/pre-compact.js
+        - hooks/lifecycle.json (Stop hook)
+        - hooks/register.tsx (AbovePrompt UI mod)
+        - skills / agents / output-styles
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps & actual output
+      placeholder: Exact stdin payload, command, or session sequence + observed error or false positive.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

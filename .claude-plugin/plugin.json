@@ -1,0 +1,31 @@
+{
+  "name": "hoodie",
+  "version": "1.0.0",
+  "description": "Zero-command, invisible-when-healthy native layer for Claude Code that kills the Examinee & Paperwork reflexes: 8 sub-15ms hooks, 5 progressive skills (Autoresearch, UX Craft, HTML Artifacts, Branch Ops, Context Audit), clean-room skeptic/unblocker subagents, and quiet telemetry.",
+  "author": {
+    "name": "Oleksandr Annenkov",
+    "url": "https://github.com/AnnenkovLabs"
+  },
+  "homepage": "https://github.com/AnnenkovLabs/hoodie",
+  "repository": "https://github.com/AnnenkovLabs/hoodie",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "hooks",
+    "skills",
+    "subagents",
+    "autoresearch",
+    "anti-slop",
+    "ux-engineering",
+    "context-engineering",
+    "zero-dependencies",
+    "output-style"
+  ],
+  "hooks": [
+    "./hooks/lifecycle.json",
+    "./hooks/mod.json"
+  ],
+  "types": "./hooks/types.d.ts"
+}
