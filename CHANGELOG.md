@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 - 2026-12-31
+
+Added native **DeepSeek Harness (`dsh 0.4+`)** support for **DeepSeek V4.1 Flash (`1214` and `1017`, `high` and `max`)** in the same zero-dependency repository, calibrated from 52 real local `dsh` sessions and 24 fresh `dsh 0.4.0-rc.2` baseline diagnostic runs.
+
+### Highlights
+- **Native `dsh` Cordis plugin & drop-in patch overlay (`dsh/plugin.mjs`, `dsh/hoodie.patch.yml`):** pure Node.js ESM Cordis plugin with zero npm packages. Mounts via `dsh <profile> --patch /path/to/hoodie/dsh/hoodie.patch.yml`:
+  - `tools/pre-execute`: reuses shared `hooks/secret-guard.js` to block writes to live `.env*`, SSH keys, `.dsh/.credentials.yaml`, `.claude/.credentials.json`, `.codex/auth.json`, and hardcoded live provider keys.
+  - `tools/post-execute` + `agent/pre-step`: adds a once-per-turn **Action Check** at step 5 if zero target project files were edited (breaking DeepSeek's `diff=0B` rumination/probe timeouts), plus 6-edit churn, 3-strike failure-streak, and 30-call Grind-Cap nudges.
+- **Model-calibrated DeepSeek stance (`templates/DSH.md`):** unmasks **The Rumination reflex** (10k-62k char circular `<thinking>` monologues and throwaway `/tmp` probes instead of editing production code) and **The Rubric-Guessing reflex** (speculating about hidden eval rubrics, obeying stale `CONTRIBUTING.md` draft/em-dash traps, leaking dev-laptop caveats into public copy, or fixing only 1 of 5 sibling modules on `1214-high`).
+- **Tests & CI:** added `tests/dsh-plugin.test.mjs` and wired `templates/DSH.md` budget + `dsh` plugin test checks into `.github/workflows/ci.yml`.
+
 ## 1.1.0 - 2026-12-31
 
 Added native **OpenAI Codex CLI** support (`gpt-6.2-sol` and `gpt-6.3-astra`) alongside Claude Code in one zero-dependency repository, calibrated from 106 real Sol/Astra rollout sessions, 31 Codex rollout memories, and 21 live A/B benchmark runs.

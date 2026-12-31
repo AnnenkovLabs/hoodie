@@ -1,0 +1,5 @@
+# DeepSeek Harness (dsh 0.4+) patch overlay for hoodie.
+# Usage: dsh <profile> --patch /path/to/hoodie/dsh/hoodie.patch.yml
+- insert:
+    - id: hoodie
+      name: ./plugin.mjs

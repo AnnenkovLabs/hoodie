@@ -27,6 +27,9 @@ function isProtectedPath(filePath) {
   if (norm.includes('/.codex/auth.json')) {
     return 'Codex auth credentials file';
   }
+  if (norm.includes('/.dsh/.credentials.yaml') || base === '.credentials.yaml') {
+    return 'DeepSeek Harness credentials file';
+  }
   if (norm.includes('/.aws/credentials') || /\/\.ssh\/id_[^/.]+$/.test(norm)) {
     return 'system credential or private SSH key';
   }

@@ -1,6 +1,6 @@
 {
   "name": "hoodie",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Claude works like an anxious student taking an exam. hoodie strips away the Examinee and Paperwork reflexes so it believes 10x leaps are doable, owns the core, and ships like it was trained that way from the weights - zero slash commands, zero npm packages.",
   "author": {
     "name": "Oleksandr Annenkov",
@@ -15,6 +15,8 @@
     "claude-code-plugin",
     "codex",
     "openai-codex",
+    "deepseek-harness",
+    "dsh",
     "hooks",
     "skills",
     "subagents",

@@ -1,6 +1,6 @@
 {
   "name": "hoodie",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Sol and Astra are relentless engineers, until they check formal boxes without feeling the live user or burn 45 commands polishing +2%. hoodie strips away the Literal-Spec and Zero-Cost-Effort reflexes so Codex ships cleanly straight from the weights - zero slash commands, zero npm packages.",
   "author": {
     "name": "Oleksandr Annenkov",
@@ -13,6 +13,8 @@
     "codex",
     "codex-plugin",
     "openai-codex",
+    "deepseek-harness",
+    "dsh",
     "hooks",
     "skills",
     "autoresearch",

@@ -7,14 +7,14 @@
 </picture>
 
 <p>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.0-E4622A?style=flat-square" alt="Version 1.1.0"></a>
-  <a href="#quick-start"><img src="https://img.shields.io/badge/made%20for-Claude%20Code%20%26%20Codex-2B2F36?style=flat-square" alt="Made for Claude Code and Codex"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.2.0-E4622A?style=flat-square" alt="Version 1.2.0"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/made%20for-Claude%20%C2%B7%20Codex%20%C2%B7%20dsh-2B2F36?style=flat-square" alt="Made for Claude Code, Codex, and DeepSeek Harness"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2B2F36?style=flat-square" alt="MIT License"></a>
 </p>
 
-<h3>Claude plays it too safe. Codex over-grinds. Put the hoodie on.</h3>
+<h3>Claude plays it too safe. Codex over-grinds. DeepSeek thinks in circles. Put the hoodie on.</h3>
 
-<p>We don't need smarter models anymore. We need better harnesses. <strong>hoodie</strong> kills the exact post-training reflexes holding each model back - Examinee timidity on Claude, over-grinding and offline proxies on Codex (Sol &amp; Astra) - so both work like an owner straight from the weights, with zero slash commands.</p>
+<p>We don't need smarter models anymore. We need better harnesses. <strong>hoodie</strong> kills the exact post-training reflexes holding each model back - Examinee timidity on Claude, Literal-Spec grinding on Codex (Sol &amp; Astra), and Rumination paralysis on DeepSeek V4.1 Flash (1214 &amp; 1017 in <code>dsh</code>) - so every one of them works like an owner straight from the weights, with zero slash commands.</p>
 
 </div>
 
@@ -24,6 +24,9 @@ claude plugin install hoodie --marketplace AnnenkovLabs/hoodie
 
 # OpenAI Codex CLI
 codex plugin marketplace add AnnenkovLabs/hoodie && codex plugin add hoodie@hoodie
+
+# DeepSeek Harness (dsh 0.4+)
+git clone https://github.com/AnnenkovLabs/hoodie ~/.dsh/hoodie && dsh web --patch ~/.dsh/hoodie/dsh/hoodie.patch.yml
 ```
 
 <br>
@@ -132,16 +135,15 @@ Every frustrating habit comes from two post-training defaults baked into its wei
 
 Most harnesses try to fix this by bolting on 25 slash commands, Agile roleplay (`PM -> Analyst -> QA`), and 15 KB prompt rubrics - which only **feed the Examinee reflex** and turn Claude into a checklist robot. **hoodie does the opposite:** it names each model's real reflexes bluntly, gives it an owner's mindset, and stays invisible so it feels like the model was trained this way from the weights.
 
-### Why Codex (Sol & Astra) gets its own stance
+### Why Claude, Codex, and DeepSeek each get their own stance
 
-One universal prompt for every model backfires. Auditing 106 real `gpt-6.2-sol` and `gpt-6.3-astra` sessions plus 21 live A/B runs showed that GPT models do **not** suffer from Opus's timidity - Astra already sweeps 5/5 sibling modules and hits 40x-137x search speedups out of the box. Pushing Claude's `MANDATORY` skill router onto Astra made it burn 45+ commands polishing tiny deltas.
+One universal prompt for every model backfires. Auditing real sessions across all three families (42 Opus sessions, 106 Sol/Astra Codex sessions, 52 local `dsh` sessions + 24 fresh `dsh 0.4.0-rc.2` diagnostic runs) showed that each model family has completely different weight-level reflexes:
 
-Codex has **two different weight reflexes**, so `templates/AGENTS.md` and `hooks/codex-hooks.json` counter them directly:
-
-| Model family | What holds it back in real sessions | What hoodie counters with |
+| Model family & harness | What holds it back in real sessions | What hoodie counters with |
 |:---|:---|:---|
 | **Claude (Opus)** (`templates/CLAUDE.md`) | **Examinee + Paperwork:** timid +5% micro-patches, literal 1-example fixes, nanny locks, Potemkin checks, leaked CYA disclaimers | Self-belief, bold systemic sweeps, real end-to-end checks, clean public output, 1-push Stop guard |
-| **Codex (Sol & Astra)** (`templates/AGENTS.md`) | **Literal-Spec + Zero-Cost-Effort:** solving formal checkboxes without feeling the human on the other side (bolted-on shaders, synthetic offline stand-ins instead of live camera/app, dev-laptop caveats leaked into public copy) and having no stopping brake (35-140 tool calls, 4k-char dumps, 100% em dashes in Russian) | Live reality first, design for human eyes, stop once verified (**35-call Grind-Cap hook**), clean public copy, selective non-bloating skills, `-20%` shell calls on matched tasks and `0/7` vs `8/8` em dashes |
+| **Codex (Sol & Astra)** (`templates/AGENTS.md`) | **Literal-Spec + Zero-Cost-Effort:** closing formal checkboxes without feeling the live human (bolted-on shaders, offline stand-ins instead of live camera/app, dev-laptop caveats in public copy) and having no stopping brake (35-140 tool calls, 4k-char dumps, 100% em dashes) | Live reality first, design for human eyes, stop once verified (**35-call Grind-Cap hook**), clean public copy, selective non-bloating skills (`-20%` shell calls on matched tasks, `0/7` vs `8/8` em dashes) |
+| **DeepSeek V4.1 Flash (1214 & 1017, `high`/`max`)** (`templates/DSH.md` + `dsh/plugin.mjs`) | **Rumination + Rubric-Guessing:** burning 10k-62k chars of circular `<thinking>` and `/tmp` probes with `diff=0B` until timeout (`11/24` baseline runs timed out), speculating about imaginary eval rubrics, obeying stale `CONTRIBUTING.md` draft/em-dash traps, or fixing only `1/5` sibling files on `1214-high` | Edit real project files by step 3-4, native Cordis **Action Check** at step 5 with zero edits, class-wide bug sweeps, clean public copy, plus secret/churn/3-strike/30-call Grind-Cap guards |
 
 ## The owner rules
 
@@ -283,7 +285,28 @@ codex plugin add hoodie@hoodie
 printf '\n' | cat - "$(ls -td ~/.codex/plugins/cache/hoodie/hoodie/*/templates/AGENTS.md | head -n 1)" >> ~/.codex/AGENTS.md
 ```
 
-Start a new session and talk to Claude or Codex the way you always do.
+### DeepSeek Harness (`dsh 0.4+` - V4.1 Flash 1214 & 1017)
+
+**1. Clone hoodie and mount the native Cordis plugin + skills.** Zero npm packages required - works with `web`, `tui`, `headless`, or any custom profile:
+
+```bash
+git clone https://github.com/AnnenkovLabs/hoodie ~/.dsh/hoodie
+mkdir -p ~/.dsh/skills && ln -sfn ~/.dsh/hoodie/skills/* ~/.dsh/skills/
+```
+
+**2. Add the DeepSeek-calibrated attitude** (`dsh` auto-loads `~/.dsh/AGENTS.md` or project `AGENTS.md`):
+
+```bash
+printf '\n' | cat - ~/.dsh/hoodie/templates/DSH.md >> ~/.dsh/AGENTS.md
+```
+
+**3. Boot `dsh` with the Cordis plugin overlay** (or copy `- insert:` from `~/.dsh/hoodie/dsh/hoodie.patch.yml` into your profile's `cordis.patch.yml`):
+
+```bash
+dsh web --patch ~/.dsh/hoodie/dsh/hoodie.patch.yml
+```
+
+Start a new session and talk to Claude, Codex, or DeepSeek the way you always do.
 
 <details>
 <summary><strong>Extras:</strong> a disciplined slice builder, a Russian and Ukrainian voice, real compiler eyes</summary>
@@ -301,9 +324,9 @@ mkdir -p ~/.claude/agents && cp ~/.claude/plugins/marketplaces/hoodie/templates/
   ```json
   { "outputStyle": "hoodie:natural-russian" }
   ```
-- **Codex CLI:** append the style body straight into `~/.codex/AGENTS.md`:
+- **Codex CLI / DeepSeek Harness (`dsh`):** append the style body straight into `~/.codex/AGENTS.md` or `~/.dsh/AGENTS.md`:
   ```bash
-  awk 'BEGIN{p=0} /^---$/{c++; if(c==2){p=1; next}} p' "$(ls -td ~/.codex/plugins/cache/hoodie/hoodie/*/output-styles/natural-russian.md | head -n 1)" >> ~/.codex/AGENTS.md
+  awk 'BEGIN{p=0} /^---$/{c++; if(c==2){p=1; next}} p' "$(ls -td ~/.codex/plugins/cache/hoodie/hoodie/*/output-styles/natural-russian.md 2>/dev/null || echo ~/.dsh/hoodie/output-styles/natural-russian.md | head -n 1)" >> ~/.codex/AGENTS.md
   ```
 
 **Real compiler eyes instead of guessing via grep.** hoodie pairs cleanly with official LSP plugins: `typescript-lsp`, `rust-analyzer-lsp`, `pyright-lsp`, and `jdtls-lsp`.
@@ -321,9 +344,12 @@ claude plugin uninstall hoodie
 
 # Codex CLI
 codex plugin remove hoodie@hoodie
+
+# DeepSeek Harness (dsh)
+rm -rf ~/.dsh/hoodie
 ```
 
-Then delete the `# Default stance` block you appended to `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md`.
+Then delete the `# Default stance` block you appended to `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or `~/.dsh/AGENTS.md`.
 
 </details>
 
